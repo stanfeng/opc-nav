@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一人公司（OPC）核心资源导航</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #656d76;
+      --accent: #0969da;
+      --border: #d0d7de;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .section { margin-bottom: 32px; }
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(9, 105, 218, 0.08);
+    }
+    .card-title {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>一人公司（OPC）核心资源导航</h1>
+    <p class="subtitle">点击任意卡片直达目标站点 · 适用于路线图调研与 NotebookLM 资料收集</p>
+
+    <div class="section">
+      <div class="section-title">一、 GitHub 开源与工具导航</div>
+      <div class="grid">
+        <a class="card" href="https://github.com/mezod/awesome-indie" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">Awesome Indie</div>
+          <div class="card-desc">独立开发者与一人公司经典资源库，涵盖调研、开发、支付与冷启动。</div>
+        </a>
+        <a class="card" href="https://github.com/search?q=awesome-solopreneur&type=repositories" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">Awesome Solopreneur 检索</div>
+          <div class="card-desc">聚合 GitHub 上精选的一人创业者效率工具与技术栈清单。</div>
+        </a>
+        <a class="card" href="https://github.com/e2b-dev/awesome-ai-agents" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">Awesome AI Agents</div>
+          <div class="card-desc">一人公司高杠杆核心：自动化客服、编程与内容分发的智能体合集。</div>
+        </a>
+        <a class="card" href="https://github.com/search?q=one+person+company&type=repositories" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">One-Person Company 检索</div>
+          <div class="card-desc">查找可直接复用的自动化运营模板与商业画布 SOP。</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">二、 YouTube 实战频道与专题</div>
+      <div class="grid">
+        <a class="card" href="https://www.youtube.com/@DanKoeTalks" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">Dan Koe</div>
+          <div class="card-desc">主攻“内容创作 + 个人品牌 + 数字产品”的极简一人商业模式。</div>
+        </a>
+        <a class="card" href="https://www.youtube.com/@JustinWelsh" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">Justin Welsh</div>
+          <div class="card-desc">专注单一技能拆解、高利润订阅制与模板产品商业化变现。</div>
+        </a>
+        <a class="card" href="https://www.youtube.com/@levelsio" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">Pieter Levels (levelsio)</div>
+          <div class="card-desc">独立开发标杆，主打快速上线（Ship fast）与纯自动化脚本运营 SaaS。</div>
+        </a>
+        <a class="card" href="https://www.youtube.com/results?search_query=one+person+business+roadmap" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">One Person Business Roadmap</div>
+          <div class="card-desc">直达 YouTube 高播放量一人公司从 0 到 1 路线图拆解视频合集。</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">三、 独立创业社区与实战案例库</div>
+      <div class="grid">
+        <a class="card" href="https://www.indiehackers.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">Indie Hackers</div>
+          <div class="card-desc">全球最大独立创业者社区，可按真实月营收筛选一人公司案例。</div>
+        </a>
+        <a class="card" href="https://www.starterstory.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">Starter Story</div>
+          <div class="card-desc">数千个一人创业者详细访谈，含启动资金、营收数据与冷启动复盘。</div>
+        </a>
+        <a class="card" href="https://www.producthunt.com/" target="_blank" rel="noopener noreferrer">
+          <div class="card-title">Product Hunt</div>
+          <div class="card-desc">追踪最新微型 SaaS 与 AI 工具趋势，产品冷启动获取种子用户阵地。</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

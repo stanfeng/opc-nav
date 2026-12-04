@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>一人公司（OPC）核心资源导航</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
+  <link rel="apple-touch-icon" href="icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="icon-512.png" sizes="512x512" />
+  <link rel="apple-touch-icon-precomposed" href="icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="application-name" content="OPC 导航" />
+  <meta name="apple-mobile-web-app-title" content="OPC 导航" />
   <style>
     :root {
       --bg: #f6f8fa;
@@ -44,7 +54,9 @@
       gap: 14px;
     }
     .card {
-      display: block;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -53,6 +65,35 @@
       color: inherit;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
+    .card-icon {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      margin-top: 1px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .card-icon svg .solid {
+      fill: currentColor;
+      stroke: none;
+    }
+    .card-body { min-width: 0; flex: 1; }
+    .section-github .card-icon { background: #ddf4ff; color: #0969da; }
+    .section-youtube .card-icon { background: #ffebe9; color: #cf222e; }
+    .section-community .card-icon { background: #dafbe1; color: #1a7f37; }
+    .section-grok .card-icon { background: #fbefff; color: #8250df; }
     .card:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
@@ -75,182 +116,290 @@
     <h1>一人公司（OPC）核心资源导航</h1>
     <p class="subtitle">点击任意卡片直达目标站点 · 适用于路线图调研与 NotebookLM 资料收集</p>
 
-    <div class="section">
+    <div class="section section-github">
       <div class="section-title">一、 GitHub 开源与工具导航</div>
       <div class="grid">
         <a class="card" href="https://github.com/mezod/awesome-indie" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Awesome Indie</div>
-          <div class="card-desc">独立开发者与一人公司经典资源库，涵盖调研、开发、支付与冷启动。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12,3.9 14,9.3 19.7,9.5 15.2,13 16.8,18.6 12,15.4 7.2,18.6 8.8,13 4.3,9.5 10,9.3"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Awesome Indie</div>
+            <div class="card-desc">独立开发者与一人公司经典资源库，涵盖调研、开发、支付与冷启动。</div>
+          </div>
         </a>
         <a class="card" href="https://github.com/search?q=awesome-solopreneur&type=repositories" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Awesome Solopreneur 检索</div>
-          <div class="card-desc">聚合 GitHub 上精选的一人创业者效率工具与技术栈清单。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4 20.2 20.2"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Awesome Solopreneur 检索</div>
+            <div class="card-desc">聚合 GitHub 上精选的一人创业者效率工具与技术栈清单。</div>
+          </div>
         </a>
         <a class="card" href="https://github.com/e2b-dev/awesome-ai-agents" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Awesome AI Agents</div>
-          <div class="card-desc">一人公司高杠杆核心：自动化客服、编程与内容分发的智能体合集。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="8.2" width="14" height="10" rx="2.8"/><path d="M12 8.2V5.4"/><circle class="solid" cx="12" cy="4.3" r="1"/><circle class="solid" cx="9.2" cy="12.4" r="1"/><circle class="solid" cx="14.8" cy="12.4" r="1"/><path d="M9 15.5h6"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Awesome AI Agents</div>
+            <div class="card-desc">一人公司高杠杆核心：自动化客服、编程与内容分发的智能体合集。</div>
+          </div>
         </a>
         <a class="card" href="https://github.com/search?q=one+person+company&type=repositories" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">One-Person Company 检索</div>
-          <div class="card-desc">查找可直接复用的自动化运营模板与商业画布 SOP。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.15"/><path d="M5.4 19.2c.9-3.1 3.2-4.7 6.6-4.7s5.7 1.6 6.6 4.7"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">One-Person Company 检索</div>
+            <div class="card-desc">查找可直接复用的自动化运营模板与商业画布 SOP。</div>
+          </div>
         </a>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section section-youtube">
       <div class="section-title">二、 YouTube 实战频道与专题</div>
       <div class="grid">
         <a class="card" href="https://www.youtube.com/@DanKoeTalks" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Dan Koe</div>
-          <div class="card-desc">主攻“内容创作 + 个人品牌 + 数字产品”的极简一人商业模式。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.8 5.2 18.8 10.2 9.2 19.8H4.2V14.8L13.8 5.2z"/><path d="M11.6 7.4 16.6 12.4"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Dan Koe</div>
+            <div class="card-desc">主攻“内容创作 + 个人品牌 + 数字产品”的极简一人商业模式。</div>
+          </div>
         </a>
         <a class="card" href="https://www.youtube.com/@JustinWelsh" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Justin Welsh</div>
-          <div class="card-desc">专注单一技能拆解、高利润订阅制与模板产品商业化变现。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.2 20.2 8.5 12 12.8 3.8 8.5 12 4.2z"/><path d="M3.8 12.2 12 16.5 20.2 12.2"/><path d="M3.8 15.5 12 19.8 20.2 15.5"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Justin Welsh</div>
+            <div class="card-desc">专注单一技能拆解、高利润订阅制与模板产品商业化变现。</div>
+          </div>
         </a>
         <a class="card" href="https://www.youtube.com/@levelsio" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Pieter Levels (levelsio)</div>
-          <div class="card-desc">独立开发标杆，主打快速上线（Ship fast）与纯自动化脚本运营 SaaS。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2C14.6 6.2 16 9.4 16 12.6V16H8v-3.4C8 9.4 9.4 6.2 12 3.2z"/><circle cx="12" cy="10.2" r="1.45"/><path d="M8 13.6 5 18.4 8.3 16.6"/><path d="M16 13.6 19 18.4 15.7 16.6"/><path d="M10.4 16.2c.35 1.5 1 2.8 1.6 3.4.6-.6 1.25-1.9 1.6-3.4"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Pieter Levels (levelsio)</div>
+            <div class="card-desc">独立开发标杆，主打快速上线（Ship fast）与纯自动化脚本运营 SaaS。</div>
+          </div>
         </a>
         <a class="card" href="https://www.youtube.com/results?search_query=one+person+business+roadmap" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">One Person Business Roadmap</div>
-          <div class="card-desc">直达 YouTube 高播放量一人公司从 0 到 1 路线图拆解视频合集。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.2 4 6.4V19.2l5-2.2 6 2.2 5-2.2V4.2l-5 2.2-6-2.2z"/><path d="M9 4.2v12.8"/><path d="M15 6.4v12.8"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">One Person Business Roadmap</div>
+            <div class="card-desc">直达 YouTube 高播放量一人公司从 0 到 1 路线图拆解视频合集。</div>
+          </div>
         </a>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section section-community">
       <div class="section-title">三、 独立创业社区与实战案例库</div>
       <div class="grid">
         <a class="card" href="https://www.indiehackers.com/" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Indie Hackers</div>
-          <div class="card-desc">全球最大独立创业者社区，可按真实月营收筛选一人公司案例。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.2" r="2.7"/><circle cx="16.2" cy="9.2" r="2.15"/><path d="M3.8 18.6c.6-2.6 2.4-4 5.2-4 2.6 0 4.4 1.3 5.1 3.6"/><path d="M14 15c1.2-.4 2.4-.3 3.4.6 1 .9 1.6 2 1.8 3.2"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Indie Hackers</div>
+            <div class="card-desc">全球最大独立创业者社区，可按真实月营收筛选一人公司案例。</div>
+          </div>
         </a>
         <a class="card" href="https://www.starterstory.com/" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Starter Story</div>
-          <div class="card-desc">数千个一人创业者详细访谈，含启动资金、营收数据与冷启动复盘。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3.4" width="6" height="10.2" rx="3"/><path d="M6.6 11.2a5.4 5.4 0 0 0 10.8 0"/><path d="M12 16.6V20"/><path d="M9.2 20h5.6"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Starter Story</div>
+            <div class="card-desc">数千个一人创业者详细访谈，含启动资金、营收数据与冷启动复盘。</div>
+          </div>
         </a>
         <a class="card" href="https://www.producthunt.com/" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Product Hunt</div>
-          <div class="card-desc">追踪最新微型 SaaS 与 AI 工具趋势，产品冷启动获取种子用户阵地。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.2 16.2 9.4 11l3.4 3.2L19.8 6.4"/><path d="M14.2 6.4h5.6V12"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Product Hunt</div>
+            <div class="card-desc">追踪最新微型 SaaS 与 AI 工具趋势，产品冷启动获取种子用户阵地。</div>
+          </div>
         </a>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section section-grok">
       <div class="section-title">四、 Grok Bot 官方教程与指南</div>
       <div class="grid">
         <a class="card" href="https://grok.com/guides/bot" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Grok Bot Guides 总览（主入口）</div>
-          <div class="card-desc">官方教程总目录，按入门、销售、营销、工程、产品、设计、招聘、法务等分类。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.6" height="6.6" rx="1.5"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.5"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.5"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.5"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Grok Bot Guides 总览（主入口）</div>
+            <div class="card-desc">官方教程总目录，按入门、销售、营销、工程、产品、设计、招聘、法务等分类。</div>
+          </div>
         </a>
       </div>
       <div class="sub-title">入门</div>
       <div class="grid">
         <a class="card" href="https://grok.com/guides/bot/grok-bot-101" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Grok Bot 完全基础（101）</div>
-          <div class="card-desc">从零搭一个有自己电脑的 Bot：配置、权限、定时任务与多 Bot 协作。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.4C9.6 5 7.2 4.7 4.6 5.2v12.6c2.6-.6 5 .1 7.4 1.4"/><path d="M12 6.4c2.4-1.4 4.8-1.7 7.4-1.2v12.6c-2.6-.6-5 .1-7.4 1.4"/><path d="M12 6.4V19.2"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Grok Bot 完全基础（101）</div>
+            <div class="card-desc">从零搭一个有自己电脑的 Bot：配置、权限、定时任务与多 Bot 协作。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-work" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">实操生产力提升 · Grok Bot for Work</div>
-          <div class="card-desc">收件箱、日历、情报与总管四个 Bot，提升日常办公产出。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.6" y="8" width="16.8" height="11" rx="2"/><path d="M8.4 8V6.6A1.6 1.6 0 0 1 10 5h4a1.6 1.6 0 0 1 1.6 1.6V8"/><path d="M3.6 12.4h16.8"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">实操生产力提升 · Grok Bot for Work</div>
+            <div class="card-desc">收件箱、日历、情报与总管四个 Bot，提升日常办公产出。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/templates-for-grok-bot" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">模板创建与复用 · Templates</div>
-          <div class="card-desc">把 Bot 打包成可分享的“配方”，以及如何安装他人的模板。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="7.5" width="11" height="11" rx="2"/><path d="M6 15.5V6.5A2 2 0 0 1 8 4.5h9"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">模板创建与复用 · Templates</div>
+            <div class="card-desc">把 Bot 打包成可分享的“配方”，以及如何安装他人的模板。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-founders" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">创始人工作流 · Grok Bot for Founders</div>
-          <div class="card-desc">用一组 Bot 跑通创始人日常：通话准备、营销、销售与交付，每周约省下 37 小时。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5v15"/><path d="M6 5.2h12.2L15 9.1l3.2 3.9H6"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">创始人工作流 · Grok Bot for Founders</div>
+            <div class="card-desc">用一组 Bot 跑通创始人日常：通话准备、营销、销售与交付，每周约省下 37 小时。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/giving-grok-bot-a-voice" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">给 Grok Bot 一个声音 · Voice</div>
-          <div class="card-desc">从快捷语音口授，到让 Bot 代打电话、旁听会议。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 10v4"/><path d="M8.2 7.2v9.6"/><path d="M12 4.6v14.8"/><path d="M15.8 8v8"/><path d="M19.5 10.4v3.2"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">给 Grok Bot 一个声音 · Voice</div>
+            <div class="card-desc">从快捷语音口授，到让 Bot 代打电话、旁听会议。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-admins" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">管理员落地指南 · Grok Bot for Admins</div>
-          <div class="card-desc">在组织内推广 Grok Bot：权限与审批控制，以及共享 Bot 的管理清单。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.8 6.5h1.4"/><circle cx="8.4" cy="6.5" r="1.85"/><path d="M11.3 6.5H20.2"/><path d="M3.8 12h7.2"/><circle cx="14.6" cy="12" r="1.85"/><path d="M17.5 12H20.2"/><path d="M3.8 17.5h4"/><circle cx="11" cy="17.5" r="1.85"/><path d="M14.1 17.5H20.2"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">管理员落地指南 · Grok Bot for Admins</div>
+            <div class="card-desc">在组织内推广 Grok Bot：权限与审批控制，以及共享 Bot 的管理清单。</div>
+          </div>
         </a>
       </div>
       <div class="sub-title">销售 &amp; 营销</div>
       <div class="grid">
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-founder-led-sales" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">1 人创始人 AI 销售 · Founder-Led Sales</div>
-          <div class="card-desc">ICP 调研、设计伙伴外联、通话准备与销售管道预测。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.2 5h15.6L14.8 11.2v4.6l-5.6 2.2v-6.8L4.2 5z"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">1 人创始人 AI 销售 · Founder-Led Sales</div>
+            <div class="card-desc">ICP 调研、设计伙伴外联、通话准备与销售管道预测。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-post-sales" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">售后客户管理自动化 · Post-Sales</div>
-          <div class="card-desc">一个总管 Bot 加账户专员，自动准备通话并盯住承诺。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9.6" cy="8" r="3"/><path d="M4 18.8c.7-2.8 2.6-4.4 5.6-4.4 1.2 0 2.3.3 3.2.9"/><path d="M14.2 15.2 16.4 17.4 20.4 13"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">售后客户管理自动化 · Post-Sales</div>
+            <div class="card-desc">一个总管 Bot 加账户专员，自动准备通话并盯住承诺。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-clay" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Clay 联动线索挖掘</div>
-          <div class="card-desc">Grok Bot 搭工作流，Clay 提供数据：富化、调研、信号与外呼。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="6.5" ry="2.4"/><path d="M5.5 7v5a6.5 2.4 0 0 0 13 0V7"/><path d="M5.5 12v4.6a6.5 2.4 0 0 0 13 0V12"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Clay 联动线索挖掘</div>
+            <div class="card-desc">Grok Bot 搭工作流，Clay 提供数据：富化、调研、信号与外呼。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-sdrs" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Outbound 销售自动化 · SDRs</div>
-          <div class="card-desc">SDR 外呼：调研包、CLEAR/FLAG 筛查，由 Bot 暂存、人工发送。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.2 4.6 3.8 11.1l6.2 2.2 2.2 6.4 8-15.1z"/><path d="M10 13.3 19.6 5.2"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Outbound 销售自动化 · SDRs</div>
+            <div class="card-desc">SDR 外呼：调研包、CLEAR/FLAG 筛查，由 Bot 暂存、人工发送。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-gtm" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">GTM 市场进入策略</div>
-          <div class="card-desc">企业 GTM：总管 Bot、开发客户提示、实时幻灯片与团队分工。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="3.8"/><circle class="solid" cx="12" cy="12" r="1.35"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">GTM 市场进入策略</div>
+            <div class="card-desc">企业 GTM：总管 Bot、开发客户提示、实时幻灯片与团队分工。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-marketing" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">AI 营销团队搭建 · Marketing</div>
-          <div class="card-desc">六个营销 Bot：竞品调研、定位文案、广告壳与官网 PR。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.8 10v4l11.4 4.2V5.8L4.8 10z"/><path d="M16.6 9.2c1.3.9 2.1 1.8 2.1 2.8s-.8 1.9-2.1 2.8"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">AI 营销团队搭建 · Marketing</div>
+            <div class="card-desc">六个营销 Bot：竞品调研、定位文案、广告壳与官网 PR。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-performance-marketing" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">效果营销与广告运营 · Performance Marketing</div>
-          <div class="card-desc">用一组 Bot 从零搭起整套投放项目，以及仍需人工的部分。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 19V5"/><path d="M4.5 19H19.5"/><path d="M7.8 14.8 11.2 11l3 2.4 4.6-5.6"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">效果营销与广告运营 · Performance Marketing</div>
+            <div class="card-desc">用一组 Bot 从零搭起整套投放项目，以及仍需人工的部分。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-seo-and-aeo" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">SEO 与 AEO 可见度优化</div>
-          <div class="card-desc">用 Bot 审计站点、修复技术问题，并提升在搜索与 AI 结果中的可见度。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h7l3.2 3.2V16.2H5z"/><path d="M12 4.2V7.4h3.2"/><path d="M7.2 10h4"/><path d="M7.2 12.6h2.6"/><circle cx="15.6" cy="15.8" r="3.4"/><path d="M18 18.2 20.8 21"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">SEO 与 AEO 可见度优化</div>
+            <div class="card-desc">用 Bot 审计站点、修复技术问题，并提升在搜索与 AI 结果中的可见度。</div>
+          </div>
         </a>
       </div>
       <div class="sub-title">开发 &amp; 产品</div>
       <div class="grid">
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-engineering" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">AI 工程团队搭建 · Engineering</div>
-          <div class="card-desc">一队工程师 Bot 管理云端代理、闭环反馈并运转小型组织。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.6 7.6 4.4 12l4.2 4.4"/><path d="M15.4 7.6 19.6 12l-4.2 4.4"/><path d="M13.2 5.8 10.6 18.2"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">AI 工程团队搭建 · Engineering</div>
+            <div class="card-desc">一队工程师 Bot 管理云端代理、闭环反馈并运转小型组织。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/how-i-run-multiple-teams-of-grok-bots" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">多 Bot 团队同时管理</div>
-          <div class="card-desc">每个项目一个频道、一份名单和一块 Notion 看板。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.8" width="5.2" height="16.4" rx="1.4"/><path d="M4.8 7.2h2.6M4.8 9.6h2.6"/><rect x="9.4" y="3.8" width="5.2" height="11.2" rx="1.4"/><path d="M10.7 7.2h2.6"/><rect x="15.3" y="3.8" width="5.2" height="13.8" rx="1.4"/><path d="M16.6 7.2h2.6M16.6 9.6h2.6"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">多 Bot 团队同时管理</div>
+            <div class="card-desc">每个项目一个频道、一份名单和一块 Notion 看板。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-mobile-app-development" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">移动端 App 开发自动化</div>
-          <div class="card-desc">六个 Bot 运营一家手游工作室：开发、发布与增长。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7.2" y="3.2" width="9.6" height="17.6" rx="2"/><path d="M10.8 17.6h2.4"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">移动端 App 开发自动化</div>
+            <div class="card-desc">六个 Bot 运营一家手游工作室：开发、发布与增长。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-linear" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">Linear 联动项目管理</div>
-          <div class="card-desc">连接 Linear，调研问题、规划工作并协调编码代理。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 6.8 6.3 8.6 9.2 5.4"/><rect x="3.8" y="10.6" width="3.3" height="3.3" rx="0.6"/><rect x="3.8" y="16" width="3.3" height="3.3" rx="0.6"/><path d="M11 7h9"/><path d="M11 12.2h9"/><path d="M11 17.6h9"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">Linear 联动项目管理</div>
+            <div class="card-desc">连接 Linear，调研问题、规划工作并协调编码代理。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-pms" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">PM 用 AI 工作流 · PMs</div>
-          <div class="card-desc">注意力清单、产品调研、交付软件，以及产品经理的 Bot 团队。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.6" y="5" width="10.8" height="15" rx="1.8"/><rect x="9.2" y="3.2" width="5.6" height="3.4" rx="1"/><path d="M9.2 11h5.6"/><path d="M9.2 14.2h5.6"/><path d="M9.2 17.2h3.4"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">PM 用 AI 工作流 · PMs</div>
+            <div class="card-desc">注意力清单、产品调研、交付软件，以及产品经理的 Bot 团队。</div>
+          </div>
         </a>
       </div>
       <div class="sub-title">设计 · 内容 · CS · 招聘 · 法务</div>
       <div class="grid">
         <a class="card" href="https://grok.com/guides/bot/designing-grok-bot-with-grok-bot" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">用 Grok Bot 设计 Grok Bot</div>
-          <div class="card-desc">设计师用常驻 Bot 探索更多想法、处理真实生产素材。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.6a8.4 8.4 0 1 0 6.6 13.4h-1.2a1.5 1.5 0 0 1 0-3h1.3a2.4 2.4 0 0 0 2.1-3.6A8.4 8.4 0 0 0 12 3.6z"/><circle class="solid" cx="8.2" cy="9.4" r="1.05"/><circle class="solid" cx="9.5" cy="6.7" r="1.05"/><circle class="solid" cx="12.8" cy="6.6" r="1.05"/><circle class="solid" cx="15" cy="9.2" r="1.05"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">用 Grok Bot 设计 Grok Bot</div>
+            <div class="card-desc">设计师用常驻 Bot 探索更多想法、处理真实生产素材。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-support" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">AI 客户支持自动化 · Support</div>
-          <div class="card-desc">处理工单队列：连接器、五类任务与持续运行的定时任务。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.3"/><circle cx="12" cy="12" r="3"/><path d="M14.3 14.3 17.06 17.06"/><path d="M9.7 14.3 6.94 17.06"/><path d="M9.7 9.7 6.94 6.94"/><path d="M14.3 9.7 17.06 6.94"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">AI 客户支持自动化 · Support</div>
+            <div class="card-desc">处理工单队列：连接器、五类任务与持续运行的定时任务。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-recruiting" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">AI 招聘与人才筛选 · Recruiting</div>
-          <div class="card-desc">面试准备、评分表、人才搜寻与招聘漏斗分析。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9.5" cy="8.2" r="3"/><path d="M3.8 18.8c.8-2.9 2.7-4.5 5.7-4.5 1.4 0 2.6.4 3.6 1.2"/><path d="M17.4 11v6"/><path d="M14.4 14h6"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">AI 招聘与人才筛选 · Recruiting</div>
+            <div class="card-desc">面试准备、评分表、人才搜寻与招聘漏斗分析。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-legal-ops" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">法务工作自动化 · Legal Ops</div>
-          <div class="card-desc">律师 1:1 准备、Slack 分流、合同流程，人工审核后发送。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.6v14.2"/><path d="M8 19.6h8"/><path d="M4.8 8h14.4"/><path d="M6.4 8 3.4 13.4h6z"/><path d="M17.6 8 14.6 13.4h6z"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">法务工作自动化 · Legal Ops</div>
+            <div class="card-desc">律师 1:1 准备、Slack 分流、合同流程，人工审核后发送。</div>
+          </div>
         </a>
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-video-editing" target="_blank" rel="noopener noreferrer">
-          <div class="card-title">短视频剪辑自动化 · Video Editing</div>
-          <div class="card-desc">把素材剪成成片短视频：Bot 先出剪辑方案，等你批准后再在自己的电脑上剪。</div>
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.6" y="8.4" width="16.8" height="11.2" rx="1.8"/><path d="M4 8.4 7.2 4.2h3.1L7.2 8.4"/><path d="M8.4 8.4 11.5 4.2h3.2L11.6 8.4"/><path d="M13.2 8.4 16.1 4.2H20l-2.5 4.2"/></svg></span>
+          <div class="card-body">
+            <div class="card-title">短视频剪辑自动化 · Video Editing</div>
+            <div class="card-desc">把素材剪成成片短视频：Bot 先出剪辑方案，等你批准后再在自己的电脑上剪。</div>
+          </div>
         </a>
       </div>
     </div>

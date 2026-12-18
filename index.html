@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>一人公司（OPC）核心资源导航</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
@@ -15,109 +16,475 @@
   <meta name="application-name" content="OPC 导航" />
   <meta name="apple-mobile-web-app-title" content="OPC 导航" />
   <style>
+  :root {
+    color-scheme: light;
+    --bg: #F6F8FB;
+    --surface: #FFFFFF;
+    --surface-subtle: #F8F9FB;
+    --text: #1B1C1D;
+    --text-secondary: #575B5F;
+    --border: #E3E6EA;
+    --line: #C4C7C5;
+    --pill-hover: #EEF1F4;
+    --pill-text: #374151;
+    --pill-active-bg: #1A73E8;
+    --pill-active-text: #FFFFFF;
+    --accent-link: #1A56C4;
+    --glow-1: rgba(26, 115, 232, 0.16);
+    --glow-2: rgba(11, 124, 140, 0.12);
+    --hero-bg: linear-gradient(180deg, rgba(232, 240, 254, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+    --hero-border: rgba(26, 115, 232, 0.14);
+    --grad-a: #1A56C4;
+    --grad-b: #0B7C8C;
+    --eyebrow-bg: rgba(255, 255, 255, 0.8);
+    --eyebrow-border: rgba(26, 115, 232, 0.22);
+    --eyebrow-text: #1F3B73;
+    --card-border: rgba(60, 64, 67, 0.12);
+    --shadow-card: 0 1px 2px rgba(60, 64, 67, 0.06), 0 6px 18px -8px rgba(60, 64, 67, 0.14);
+    --shadow-hover: 0 2px 4px rgba(60, 64, 67, 0.06), 0 14px 28px -12px rgba(26, 115, 232, 0.28);
+    --shadow-panel: 0 1px 2px rgba(60, 64, 67, 0.05), 0 8px 24px -12px rgba(60, 64, 67, 0.16);
+    --pill-shadow-active: 0 2px 8px -2px rgba(26, 115, 232, 0.55);
+    --ext: #9AA0A6;
+    --ic-github-bg: #DDF4FF; --ic-github: #0969DA;
+    --ic-youtube-bg: #FFEBE9; --ic-youtube: #CF222E;
+    --ic-community-bg: #DAFBE1; --ic-community: #1A7F37;
+    --ic-grok-bg: #FBEFFF; --ic-grok: #8250DF;
+  }
+
+  @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #f6f8fa;
-      --card: #ffffff;
-      --text: #1f2328;
-      --muted: #656d76;
-      --accent: #0969da;
-      --border: #d0d7de;
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1B1C1D;
+      --surface-subtle: #1E2022;
+      --text: #FFFFFF;
+      --text-secondary: #A2A9B0;
+      --border: #2F3336;
+      --line: #4A5050;
+      --pill-hover: #303336;
+      --pill-text: #E3E5E8;
+      --pill-active-bg: #1A73E8;
+      --pill-active-text: #FFFFFF;
+      --accent-link: #8AB4F8;
+      --glow-1: rgba(66, 133, 244, 0.24);
+      --glow-2: rgba(120, 217, 236, 0.12);
+      --hero-bg: linear-gradient(180deg, rgba(30, 36, 48, 0.92) 0%, rgba(22, 24, 27, 0.85) 100%);
+      --hero-border: rgba(138, 180, 248, 0.16);
+      --grad-a: #8AB4F8;
+      --grad-b: #78D9EC;
+      --eyebrow-bg: rgba(255, 255, 255, 0.05);
+      --eyebrow-border: rgba(138, 180, 248, 0.28);
+      --eyebrow-text: #C6DAFC;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px -10px rgba(0, 0, 0, 0.55);
+      --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 30px -12px rgba(0, 0, 0, 0.7);
+      --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.6);
+      --pill-shadow-active: 0 2px 10px -2px rgba(66, 133, 244, 0.6);
+      --ext: #7C8288;
+      --ic-github-bg: rgba(88, 166, 255, 0.14); --ic-github: #79B8FF;
+      --ic-youtube-bg: rgba(248, 113, 113, 0.15); --ic-youtube: #FF8A80;
+      --ic-community-bg: rgba(129, 201, 149, 0.15); --ic-community: #81C995;
+      --ic-grok-bg: rgba(197, 138, 249, 0.15); --ic-grok: #C58AF9;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 40px 20px;
-    }
-    .container { max-width: 960px; margin: 0 auto; }
-    h1 { font-size: 26px; margin-bottom: 8px; }
-    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
-    .section { margin-bottom: 32px; }
-    .section-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .sub-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      margin: 22px 0 10px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-    .card-icon {
-      flex: none;
-      width: 36px;
-      height: 36px;
-      margin-top: 1px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card-icon svg {
-      width: 20px;
-      height: 20px;
-      display: block;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .card-icon svg .solid {
-      fill: currentColor;
-      stroke: none;
-    }
-    .card-body { min-width: 0; flex: 1; }
-    .section-github .card-icon { background: #ddf4ff; color: #0969da; }
-    .section-youtube .card-icon { background: #ffebe9; color: #cf222e; }
-    .section-community .card-icon { background: #dafbe1; color: #1a7f37; }
-    .section-grok .card-icon { background: #fbefff; color: #8250df; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 0 28px;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 20px 16px 8px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 22px 18px;
+    margin-bottom: 12px;
+    border-radius: 18px;
+    border: 1px solid var(--hero-border);
+    background: var(--hero-bg);
+    box-shadow: var(--shadow-panel);
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero::after {
+    right: -60px; top: -80px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, var(--glow-1) 0%, transparent 68%);
+  }
+  .hero::before {
+    left: -70px; bottom: -110px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, var(--glow-2) 0%, transparent 68%);
+  }
+  .eyebrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--eyebrow-text);
+    background: var(--eyebrow-bg);
+    border: 1px solid var(--eyebrow-border);
+    border-radius: 999px;
+    padding: 3px 10px 3px 8px;
+    margin-bottom: 10px;
+  }
+  .eyebrow-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #1A73E8;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.18);
+    flex-shrink: 0;
+  }
+  .title {
+    position: relative;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .title-nowrap { white-space: nowrap; margin-right: 0.3em; }
+  .title-accent {
+    white-space: nowrap;
+    background: linear-gradient(100deg, var(--grad-a) 0%, var(--grad-b) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    position: relative;
+    margin-top: 8px;
+    text-wrap: balance;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  /* Filter panel */
+  .filter-panel {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 10px 12px 9px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-panel);
+  }
+  .search-row { display: flex; align-items: center; gap: 10px; }
+  .search-box { position: relative; flex: 1 1 auto; min-width: 0; }
+  .search-icon {
+    position: absolute; left: 11px; top: 50%;
+    width: 16px; height: 16px;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 36px 0 34px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .search-input::placeholder { color: var(--text-secondary); opacity: 0.85; }
+  .search-input:focus { border-color: var(--pill-active-bg); box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.18); }
+  .search-clear {
+    position: absolute; right: 6px; top: 50%;
+    transform: translateY(-50%);
+    width: 26px; height: 26px;
+    border: none; border-radius: 50%;
+    background: var(--pill-hover);
+    color: var(--text-secondary);
+    font-size: 16px; line-height: 1;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .result-summary {
+    flex: none;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .result-summary strong { color: var(--text); font-weight: 700; }
+  .pill-group {
+    display: flex;
+    gap: 6px;
+    margin-top: 9px;
+    flex-wrap: wrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 1px 1px 2px;
+  }
+  .pill-group::-webkit-scrollbar { display: none; }
+  .pill {
+    appearance: none;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--pill-text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .pill .pill-count { font-size: 11px; opacity: 0.75; font-variant-numeric: tabular-nums; }
+  .pill:hover { background: var(--pill-hover); }
+  .pill.active {
+    background: var(--pill-active-bg);
+    border-color: var(--pill-active-bg);
+    color: var(--pill-active-text);
+    font-weight: 600;
+    box-shadow: var(--pill-shadow-active);
+  }
+  .pill:focus-visible, .search-clear:focus-visible, .card:focus-visible, .reset-btn:focus-visible {
+    outline: 2px solid var(--accent-link);
+    outline-offset: 2px;
+  }
+
+  /* Sections */
+  .section { margin-bottom: 28px; scroll-margin-top: 12px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17.5px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    margin-bottom: 13px;
+    color: var(--text);
+  }
+  .section-title::before {
+    content: "";
+    flex: none;
+    width: 4px; height: 18px;
+    border-radius: 3px;
+    background: var(--sec-accent, var(--accent-link));
+  }
+  .section-title::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    order: 3;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+  .section-title-text { flex: none; }
+  .count-badge {
+    order: 2;
+    flex: none;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--sec-accent, var(--accent-link));
+    background: var(--sec-soft, transparent);
+    border: 1px solid var(--sec-border, var(--border));
+    border-radius: 999px;
+    padding: 1px 8px;
+    line-height: 1.5;
+  }
+  .section-github { --sec-accent: var(--ic-github); --sec-soft: var(--ic-github-bg); --sec-border: transparent; }
+  .section-youtube { --sec-accent: var(--ic-youtube); --sec-soft: var(--ic-youtube-bg); --sec-border: transparent; }
+  .section-community { --sec-accent: var(--ic-community); --sec-soft: var(--ic-community-bg); --sec-border: transparent; }
+  .section-grok { --sec-accent: var(--ic-grok); --sec-soft: var(--ic-grok-bg); --sec-border: transparent; }
+
+  .sub-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin: 18px 0 10px 2px;
+  }
+  .sub-count {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0 6px;
+    line-height: 1.55;
+  }
+
+  /* Grid & cards */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+  @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+
+  .card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 14px 30px 14px 14px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-card);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .card::after {
+    content: "\2197";
+    position: absolute;
+    top: 11px; right: 12px;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--ext);
+    transition: color 0.16s ease, transform 0.16s ease;
+  }
+  @media (hover: hover) {
     .card:hover {
       transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 6px 16px rgba(9, 105, 218, 0.08);
+      border-color: var(--hero-border);
+      box-shadow: var(--shadow-hover);
     }
-    .card-title {
-      font-weight: 600;
-      color: var(--accent);
-      font-size: 15px;
-      margin-bottom: 6px;
-    }
-    .card-desc {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .card:hover::after { color: var(--accent-link); transform: translate(1px, -1px); }
+  }
+  .card:active { transform: scale(0.985); }
+  .card-icon {
+    flex: none;
+    width: 38px; height: 38px;
+    margin-top: 1px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-icon svg {
+    width: 20px; height: 20px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card-icon svg .solid { fill: currentColor; stroke: none; }
+  .card-body { min-width: 0; flex: 1; }
+  .section-github .card-icon { background: var(--ic-github-bg); color: var(--ic-github); }
+  .section-youtube .card-icon { background: var(--ic-youtube-bg); color: var(--ic-youtube); }
+  .section-community .card-icon { background: var(--ic-community-bg); color: var(--ic-community); }
+  .section-grok .card-icon { background: var(--ic-grok-bg); color: var(--ic-grok); }
+  .card-title {
+    font-weight: 650;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.35;
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+  }
+  .card:hover .card-title { color: var(--accent-link); }
+  .card-desc { font-size: 13px; line-height: 1.55; color: var(--text-secondary); }
+
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+  }
+  .reset-btn {
+    display: block;
+    margin: 12px auto 0;
+    background: var(--pill-active-bg);
+    color: var(--pill-active-text);
+    border: none;
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .footer-note {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 560px) {
+    .container { padding: 12px 12px 4px; }
+    .hero { padding: 15px 16px 14px; border-radius: 16px; margin-bottom: 10px; }
+    .title { font-size: 25px; }
+    .subtitle { font-size: 13px; }
+    .filter-panel { padding: 9px 10px 8px; margin-bottom: 16px; border-radius: 14px; }
+    .section { margin-bottom: 24px; }
+    .section-title { font-size: 16.5px; margin-bottom: 11px; }
+  }
+  @media (max-width: 360px) {
+    .title { font-size: 23px; }
+    .result-summary { font-size: 11.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .card::after, .pill { transition: none; }
+  }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>一人公司（OPC）核心资源导航</h1>
-    <p class="subtitle">点击任意卡片直达目标站点 · 适用于路线图调研与 NotebookLM 资料收集</p>
+    <header class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>一人公司（OPC）资源库 · 36 个核心入口</div>
+      <h1 class="title"><span class="title-nowrap">一人公司 (OPC)</span><span class="title-accent">核心资源导航</span></h1>
+      <p class="subtitle">点击任意卡片直达目标站点 · 适用于路线图调研与 NotebookLM 资料收集</p>
+    </header>
 
-    <div class="section section-github">
-      <div class="section-title">一、 GitHub 开源与工具导航</div>
+    <div class="filter-panel" role="search" aria-label="资源筛选与搜索">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+          <input class="search-input" id="search-input" type="search" placeholder="搜索工具、频道、教程关键词…" autocomplete="off" aria-label="搜索资源" />
+          <button type="button" class="search-clear" id="search-clear" aria-label="清除搜索" hidden>&times;</button>
+        </div>
+        <div class="result-summary" id="result-summary" aria-live="polite">显示 <strong>36</strong> / 36 个资源</div>
+      </div>
+      <div class="pill-group" role="group" aria-label="按分类筛选">
+        <button type="button" class="pill active" data-cat="all" aria-pressed="true">全部<span class="pill-count">36</span></button>
+        <button type="button" class="pill" data-cat="github" aria-pressed="false">GitHub 工具<span class="pill-count">4</span></button>
+        <button type="button" class="pill" data-cat="youtube" aria-pressed="false">YouTube 频道<span class="pill-count">4</span></button>
+        <button type="button" class="pill" data-cat="community" aria-pressed="false">创业社区<span class="pill-count">3</span></button>
+        <button type="button" class="pill" data-cat="grok" aria-pressed="false">Grok Bot 指南<span class="pill-count">25</span></button>
+      </div>
+    </div>
+
+    <main>
+    <div class="section section-github" id="sec-github" data-cat="github">
+      <div class="section-title"><span class="section-title-text">一、 GitHub 开源与工具导航</span><span class="count-badge">4 个</span></div>
       <div class="grid">
         <a class="card" href="https://github.com/mezod/awesome-indie" target="_blank" rel="noopener noreferrer">
           <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12,3.9 14,9.3 19.7,9.5 15.2,13 16.8,18.6 12,15.4 7.2,18.6 8.8,13 4.3,9.5 10,9.3"/></svg></span>
@@ -150,8 +517,8 @@
       </div>
     </div>
 
-    <div class="section section-youtube">
-      <div class="section-title">二、 YouTube 实战频道与专题</div>
+    <div class="section section-youtube" id="sec-youtube" data-cat="youtube">
+      <div class="section-title"><span class="section-title-text">二、 YouTube 实战频道与专题</span><span class="count-badge">4 个</span></div>
       <div class="grid">
         <a class="card" href="https://www.youtube.com/@DanKoeTalks" target="_blank" rel="noopener noreferrer">
           <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.8 5.2 18.8 10.2 9.2 19.8H4.2V14.8L13.8 5.2z"/><path d="M11.6 7.4 16.6 12.4"/></svg></span>
@@ -184,8 +551,8 @@
       </div>
     </div>
 
-    <div class="section section-community">
-      <div class="section-title">三、 独立创业社区与实战案例库</div>
+    <div class="section section-community" id="sec-community" data-cat="community">
+      <div class="section-title"><span class="section-title-text">三、 独立创业社区与实战案例库</span><span class="count-badge">3 个</span></div>
       <div class="grid">
         <a class="card" href="https://www.indiehackers.com/" target="_blank" rel="noopener noreferrer">
           <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.2" r="2.7"/><circle cx="16.2" cy="9.2" r="2.15"/><path d="M3.8 18.6c.6-2.6 2.4-4 5.2-4 2.6 0 4.4 1.3 5.1 3.6"/><path d="M14 15c1.2-.4 2.4-.3 3.4.6 1 .9 1.6 2 1.8 3.2"/></svg></span>
@@ -211,8 +578,8 @@
       </div>
     </div>
 
-    <div class="section section-grok">
-      <div class="section-title">四、 Grok Bot 官方教程与指南</div>
+    <div class="section section-grok" id="sec-grok" data-cat="grok">
+      <div class="section-title"><span class="section-title-text">四、 Grok Bot 官方教程与指南</span><span class="count-badge">25 个</span></div>
       <div class="grid">
         <a class="card" href="https://grok.com/guides/bot" target="_blank" rel="noopener noreferrer">
           <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.6" height="6.6" rx="1.5"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.5"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.5"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.5"/></svg></span>
@@ -222,7 +589,7 @@
           </div>
         </a>
       </div>
-      <div class="sub-title">入门</div>
+      <div class="sub-title"><span>入门</span><span class="sub-count">6</span></div>
       <div class="grid">
         <a class="card" href="https://grok.com/guides/bot/grok-bot-101" target="_blank" rel="noopener noreferrer">
           <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.4C9.6 5 7.2 4.7 4.6 5.2v12.6c2.6-.6 5 .1 7.4 1.4"/><path d="M12 6.4c2.4-1.4 4.8-1.7 7.4-1.2v12.6c-2.6-.6-5 .1-7.4 1.4"/><path d="M12 6.4V19.2"/></svg></span>
@@ -267,7 +634,7 @@
           </div>
         </a>
       </div>
-      <div class="sub-title">销售 &amp; 营销</div>
+      <div class="sub-title"><span>销售 & 营销</span><span class="sub-count">8</span></div>
       <div class="grid">
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-founder-led-sales" target="_blank" rel="noopener noreferrer">
           <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.2 5h15.6L14.8 11.2v4.6l-5.6 2.2v-6.8L4.2 5z"/></svg></span>
@@ -326,7 +693,7 @@
           </div>
         </a>
       </div>
-      <div class="sub-title">开发 &amp; 产品</div>
+      <div class="sub-title"><span>开发 & 产品</span><span class="sub-count">5</span></div>
       <div class="grid">
         <a class="card" href="https://grok.com/guides/bot/grok-bot-for-engineering" target="_blank" rel="noopener noreferrer">
           <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.6 7.6 4.4 12l4.2 4.4"/><path d="M15.4 7.6 19.6 12l-4.2 4.4"/><path d="M13.2 5.8 10.6 18.2"/></svg></span>
@@ -364,7 +731,7 @@
           </div>
         </a>
       </div>
-      <div class="sub-title">设计 · 内容 · CS · 招聘 · 法务</div>
+      <div class="sub-title"><span>设计 · 内容 · CS · 招聘 · 法务</span><span class="sub-count">5</span></div>
       <div class="grid">
         <a class="card" href="https://grok.com/guides/bot/designing-grok-bot-with-grok-bot" target="_blank" rel="noopener noreferrer">
           <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.6a8.4 8.4 0 1 0 6.6 13.4h-1.2a1.5 1.5 0 0 1 0-3h1.3a2.4 2.4 0 0 0 2.1-3.6A8.4 8.4 0 0 0 12 3.6z"/><circle class="solid" cx="8.2" cy="9.4" r="1.05"/><circle class="solid" cx="9.5" cy="6.7" r="1.05"/><circle class="solid" cx="12.8" cy="6.6" r="1.05"/><circle class="solid" cx="15" cy="9.2" r="1.05"/></svg></span>
@@ -403,6 +770,92 @@
         </a>
       </div>
     </div>
+    </main>
+
+    <div class="empty-state" id="empty-state" hidden>
+      没有找到匹配的资源，换个关键词或分类试试。
+      <button type="button" class="reset-btn" id="reset-btn">重置筛选</button>
+    </div>
+
+    <p class="footer-note">共 4 个分类 · 36 个核心入口 · 点击卡片将在新标签页打开</p>
   </div>
+
+  <script>
+(function () {
+  var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+  var input = document.getElementById('search-input');
+  var clearBtn = document.getElementById('search-clear');
+  var summary = document.getElementById('result-summary');
+  var empty = document.getElementById('empty-state');
+  var resetBtn = document.getElementById('reset-btn');
+  var total = document.querySelectorAll('a.card').length;
+  var current = 'all';
+
+  function norm(s) { return (s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+  function apply() {
+    var q = norm(input.value);
+    var terms = q ? q.split(' ') : [];
+    var shown = 0;
+    sections.forEach(function (sec) {
+      var inCat = current === 'all' || sec.getAttribute('data-cat') === current;
+      var visible = 0;
+      Array.prototype.forEach.call(sec.querySelectorAll('a.card'), function (card) {
+        var hay = norm(card.textContent + ' ' + card.getAttribute('href'));
+        var ok = inCat && terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        card.hidden = !ok;
+        if (ok) visible++;
+      });
+      Array.prototype.forEach.call(sec.querySelectorAll('.grid'), function (grid) {
+        var any = Array.prototype.some.call(grid.querySelectorAll('a.card'), function (c) { return !c.hidden; });
+        grid.hidden = !any;
+        var prev = grid.previousElementSibling;
+        if (prev && prev.classList.contains('sub-title')) prev.hidden = !any;
+      });
+      sec.hidden = visible === 0;
+      shown += visible;
+    });
+    summary.innerHTML = '';
+    summary.appendChild(document.createTextNode('显示 '));
+    var b = document.createElement('strong');
+    b.textContent = String(shown);
+    summary.appendChild(b);
+    summary.appendChild(document.createTextNode(' / ' + total + ' 个资源'));
+    empty.hidden = shown !== 0;
+    clearBtn.hidden = input.value.length === 0;
+  }
+
+  pills.forEach(function (p) {
+    p.addEventListener('click', function () {
+      current = p.getAttribute('data-cat');
+      pills.forEach(function (o) {
+        var on = o === p;
+        o.classList.toggle('active', on);
+        o.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      apply();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; apply(); }
+  });
+  function reset() {
+    input.value = '';
+    current = 'all';
+    pills.forEach(function (o) {
+      var on = o.getAttribute('data-cat') === 'all';
+      o.classList.toggle('active', on);
+      o.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    apply();
+  }
+  clearBtn.addEventListener('click', function () { input.value = ''; apply(); input.focus(); });
+  resetBtn.addEventListener('click', reset);
+  apply();
+})();
+  </script>
 </body>
 </html>
